@@ -276,11 +276,17 @@
         </div>
       </div>
 
-      <!-- Grade de 3 fotos -->
+      <!-- Grade: 2 tours 360° e a foto atual da entrada à noite -->
       <div class="grid grid-cols-2 gap-3">
-        <img src="img/fachada-dia.webp" alt="Fachada do Hotel Esplanada em Cassilândia" class="col-span-2 w-full h-56 object-cover rounded-xl bg-areia" loading="lazy" />
-        <img src="img/entrada-noite.webp" alt="Entrada iluminada do Hotel Esplanada à noite" class="w-full h-40 object-cover rounded-xl bg-areia" loading="lazy" />
-        <img src="img/quarto-detalhe.webp" alt="Quarto do Hotel Esplanada com TV, frigobar e mesa de trabalho" class="w-full h-40 object-cover rounded-xl bg-areia" loading="lazy" />
+        <div class="col-span-2 relative h-64 rounded-xl overflow-hidden bg-grafite">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEJWVDZqSVlNN3BsMzV4TXpuYWhRRHY!2m2!1d-19.1206121!2d-51.7236369!3f340!4f0!5f0.78" title="Tour 360° da entrada do Hotel Esplanada" class="absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <span class="pointer-events-none absolute left-2 bottom-2 bg-grafite/80 text-letreiro text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded">360°</span>
+        </div>
+        <img src="img/entrada-noite.webp" alt="Entrada iluminada do Hotel Esplanada à noite" class="w-full h-48 object-cover rounded-xl bg-areia" loading="lazy" />
+        <div class="relative h-48 rounded-xl overflow-hidden bg-grafite">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2o4NUd5c2dF!2m2!1d-19.1206121!2d-51.7236369!3f160!4f0!5f0.78" title="Tour 360° da recepção do Hotel Esplanada" class="absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <span class="pointer-events-none absolute left-2 bottom-2 bg-grafite/80 text-letreiro text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded">360°</span>
+        </div>
       </div>
     </div>
   </section>
@@ -293,23 +299,20 @@
         Veja o quarto por dentro
       </h2>
       <p class="mt-2 text-grafite/75 max-w-2xl">
-        Faça o tour pelo quarto em 360°: arraste para olhar em todas as direções, como se você estivesse lá.
+        Tour pelo quarto em 360°: escolha o tipo de quarto e arraste para olhar em todas as direções, como se você estivesse lá.
       </p>
 
-      <!-- Tour 360° do quarto (Google Maps; só carrega ao clicar) -->
-      <div class="mt-8 rounded-2xl overflow-hidden border border-concreto/20 shadow-sm">
-        <div class="tour360 relative w-full aspect-[4/3] sm:aspect-[16/9] bg-grafite"
-             data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEFBTlNOaXhESlZtYno3eW44ZzQ0UVE.!2m2!1d-19.1206121!2d-51.7236369!3f80!4f0!5f0.7820865974627469">
-          <img src="img/quarto-triplo.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70" loading="lazy" />
-          <button type="button" class="tour360__play absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 text-letreiro bg-grafite/40 hover:bg-grafite/30 transition">
-            <span class="w-20 h-20 rounded-full bg-ambar shadow-xl flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3a9 9 0 0 1 0 18M12 3a9 9 0 0 0 0 18"/><path d="M17 15.5l2-.5-.5 2"/>
-              </svg>
-            </span>
-            <span class="font-heading font-bold uppercase text-xl tracking-wider drop-shadow">Tour pelo quarto em 360°</span>
-          </button>
+      <!-- Tour 360° pelos quartos (Google Maps) -->
+      <div class="tour360-viewer mt-8">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Escolher ambiente do tour 360°">
+          <button type="button" class="tour-chip is-active" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEJsanN1YVhGSGFTeTZNTzM4ZWp4cE8!2m2!1d-19.1206121!2d-51.7236369!3f0!4f0!5f0.78" aria-pressed="true">3 solteiro + 1 casal</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEQtSWlvdWtpNzhreUZsWXYyUWxQV00!2m2!1d-19.1206121!2d-51.7236369!3f160!4f0!5f0.78" aria-pressed="false">3 solteiro + 1 queen</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEFMUmdEbmdZTHpSYmExaFhpcXpFWU0!2m2!1d-19.1206121!2d-51.7236369!3f60!4f0!5f0.78" aria-pressed="false">4 solteiro + 1 casal</button>
         </div>
+        <div class="mt-4 relative w-full aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-concreto/20 shadow-sm bg-grafite">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEJsanN1YVhGSGFTeTZNTzM4ZWp4cE8!2m2!1d-19.1206121!2d-51.7236369!3f0!4f0!5f0.78" title="Tour 360° pelo quarto do Hotel Esplanada" class="tour360-frame absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="mt-2 text-xs text-grafite/60">Arraste para olhar em todas as direções. Use o botão de tela cheia para ver maior.</p>
       </div>
 
       <h3 class="mt-12 font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">O que tem no quarto</h3>
@@ -448,15 +451,28 @@
         Conheça nossa estrutura
       </h2>
 
-      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
-        <img src="img/fachada-por-do-sol.webp" alt="Fachada do Hotel Esplanada ao pôr do sol" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/entrada-noite.webp" alt="Entrada iluminada à noite" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/quarto-triplo.webp" alt="Apartamento com cama de casal e solteiro" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/cafe-da-manha.webp" alt="Salão do café da manhã" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/quarto-duplo.webp" alt="Apartamento com duas camas de solteiro" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/quarto-detalhe.webp" alt="TV, frigobar e mesa de trabalho do quarto" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/fachada-dia.webp" alt="Fachada e estacionamento próprio" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
-        <img src="img/quarto-casal.webp" alt="Apartamento com cama de casal" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+      <p class="mt-2 text-grafite/75 max-w-2xl">Passeie pelo hotel em 360°: escolha o ambiente abaixo.</p>
+      <div class="tour360-viewer mt-8">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Escolher ambiente do tour 360°">
+          <button type="button" class="tour-chip is-active" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEJWVDZqSVlNN3BsMzV4TXpuYWhRRHY!2m2!1d-19.1206121!2d-51.7236369!3f340!4f0!5f0.78" aria-pressed="true">Entrada</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2o4NUhyWlE!2m2!1d-19.1206121!2d-51.7236369!3f180!4f0!5f0.78" aria-pressed="false">Entrada por dentro</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEQ3dll0OWV3UFVoZmFUNnJhVnFIVHM!2m2!1d-19.1206121!2d-51.7236369!3f220!4f0!5f0.78" aria-pressed="false">Recepção</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2o4NUd5c2dF!2m2!1d-19.1206121!2d-51.7236369!3f160!4f0!5f0.78" aria-pressed="false">Balcão da recepção</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2o4LUdUNVFF!2m2!1d-19.1206121!2d-51.7236369!3f40!4f0!5f0.78" aria-pressed="false">Escadas</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEQxR3Y4a2VxYV9EbGhPS2FuTFQ2Rmg!2m2!1d-19.1206121!2d-51.7236369!3f120!4f0!5f0.78" aria-pressed="false">Varanda</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEJsanN1YVhGSGFTeTZNTzM4ZWp4cE8!2m2!1d-19.1206121!2d-51.7236369!3f0!4f0!5f0.78" aria-pressed="false">Quarto: 3 solteiro + 1 casal</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEQtSWlvdWtpNzhreUZsWXYyUWxQV00!2m2!1d-19.1206121!2d-51.7236369!3f160!4f0!5f0.78" aria-pressed="false">Quarto: 3 solteiro + 1 queen</button>
+          <button type="button" class="tour-chip" data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEFMUmdEbmdZTHpSYmExaFhpcXpFWU0!2m2!1d-19.1206121!2d-51.7236369!3f60!4f0!5f0.78" aria-pressed="false">Quarto: 4 solteiro + 1 casal</button>
+        </div>
+        <div class="mt-4 relative w-full aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-concreto/20 shadow-sm bg-grafite">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEJWVDZqSVlNN3BsMzV4TXpuYWhRRHY!2m2!1d-19.1206121!2d-51.7236369!3f340!4f0!5f0.78" title="Tour 360° pelo Hotel Esplanada" class="tour360-frame absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="mt-2 text-xs text-grafite/60">Arraste para olhar em todas as direções. Use o botão de tela cheia para ver maior.</p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <img src="img/entrada-noite.webp" alt="Entrada iluminada do Hotel Esplanada à noite" class="w-full h-56 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/cafe-da-manha.webp" alt="Salão do café da manhã" class="w-full h-56 object-cover rounded-xl bg-white" loading="lazy" />
       </div>
     </div>
   </section>
@@ -840,18 +856,17 @@
     });
     document.getElementById('ano').textContent = new Date().getFullYear();
 
-    // Tour 360°: o iframe do Google só é carregado quando o visitante clica
-    document.querySelectorAll('.tour360').forEach((box) => {
-      box.querySelector('.tour360__play').addEventListener('click', () => {
-        const f = document.createElement('iframe');
-        f.src = box.dataset.src;
-        f.title = 'Tour 360° pelo quarto do Hotel Esplanada';
-        f.className = 'absolute inset-0 w-full h-full border-0';
-        f.allowFullscreen = true;
-        f.referrerPolicy = 'no-referrer-when-downgrade';
-        box.replaceChildren(f);
-        rastrearEvento('abriu_tour_360', 'quartos');
-      }, { once: true });
+    // Tour 360°: os botões trocam o ambiente mostrado
+    document.querySelectorAll('.tour360-viewer').forEach((v) => {
+      const frame = v.querySelector('.tour360-frame');
+      v.querySelectorAll('.tour-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          v.querySelectorAll('.tour-chip').forEach((c) => { c.classList.remove('is-active'); c.setAttribute('aria-pressed', 'false'); });
+          chip.classList.add('is-active'); chip.setAttribute('aria-pressed', 'true');
+          frame.src = chip.dataset.src;
+          rastrearEvento('tour_360', chip.textContent.trim());
+        });
+      });
     });
   </script>
   <script src="js/datepicker.js" defer></script>

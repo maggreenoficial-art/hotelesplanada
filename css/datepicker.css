@@ -112,3 +112,9 @@
 @media (prefers-reduced-motion: reduce) {
   .dp__backdrop, .dp__panel, .hero-video { transition: none; }
 }
+
+/* Botões do tour 360° */
+.tour-chip{font:600 13px/1 Inter,system-ui,sans-serif;color:#4A4137;background:#fff;border:1px solid rgba(74,65,55,.2);padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tour-chip:hover{border-color:#C28538;color:#C28538}
+.tour-chip.is-active{background:#4A4137;border-color:#4A4137;color:#F2F5F7}
+.tour-chip:focus-visible{outline:2px solid #C28538;outline-offset:2px}
