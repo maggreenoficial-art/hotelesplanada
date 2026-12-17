@@ -290,62 +290,49 @@
     <div class="max-w-6xl mx-auto px-4">
       <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Acomodações</p>
       <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
-        Quartos para descanso e trabalho
+        Veja o quarto por dentro
       </h2>
       <p class="mt-2 text-grafite/75 max-w-2xl">
-        Opções individuais, casal, duplo ou família. A recepção indica a configuração ideal para o seu perfil e orçamento.
+        Quartos para uma, duas, três ou mais pessoas, com ar-condicionado, TV, frigobar e Wi-Fi. A recepção indica a configuração de camas certa para o seu grupo.
       </p>
 
-      <div class="mt-10 grid md:grid-cols-2 gap-8">
-        <!-- Card 1 -->
-        <article class="bg-white rounded-2xl overflow-hidden border border-concreto/20 shadow-sm flex flex-col">
-          <img src="img/quarto-triplo.webp" alt="Apartamento Standard do Hotel Esplanada" class="w-full h-60 object-cover bg-areia" loading="lazy" />
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">
-              Apartamento Standard (Reformado)
-            </h3>
-            <p class="mt-2 text-sm text-grafite/80">
-              Ambiente moderno, silencioso e bem iluminado, ideal para quem busca mais conforto após um dia de viagem ou trabalho em Cassilândia.
-            </p>
-            <ul class="mt-4 flex flex-wrap gap-2 text-xs text-esplanada">
-              <li class="bg-areia px-2.5 py-1 rounded-md">Ar-condicionado</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">TV</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">Frigobar</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">Wi-Fi rápido</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">Café da manhã incluso</li>
-            </ul>
-            <div class="mt-6 pt-4 border-t border-concreto/15">
-              <button onclick="abrirModal('Apartamento Standard')" class="w-full sm:w-auto bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-5 py-2.5 rounded-lg transition">
-                Consultar datas e diária
-              </button>
-            </div>
+      <article class="mt-10 bg-white rounded-2xl overflow-hidden border border-concreto/20 shadow-sm grid lg:grid-cols-5">
+        <img src="img/quarto-triplo.webp" alt="Quarto do Hotel Esplanada com camas arrumadas, poltrona e ar-condicionado" class="lg:col-span-3 w-full h-72 sm:h-96 lg:h-full object-cover bg-areia" loading="lazy" />
+        <div class="lg:col-span-2 p-6 md:p-8 flex flex-col">
+          <h3 class="font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">O que tem no quarto</h3>
+          <p class="mt-2 text-sm text-grafite/80">
+            Quartos limpos, silenciosos e climatizados. Ideal para descansar depois da estrada ou de um dia de trabalho em Cassilândia.
+          </p>
+          <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-esplanada">
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>Ar-condicionado</li>
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>TV</li>
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>Frigobar</li>
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>Wi-Fi gratuito</li>
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>Café da manhã incluso</li>
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>Estacionamento próprio</li>
+            <li class="flex items-center gap-2"><span class="text-ambar">✓</span>Recepção 24 horas</li>
+          </ul>
+          <div class="mt-auto pt-6">
+            <button onclick="abrirModal()" class="w-full sm:w-auto bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-6 py-3 rounded-lg transition">
+              Consultar datas e diária
+            </button>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Card 2 -->
-        <article class="bg-white rounded-2xl overflow-hidden border border-concreto/20 shadow-sm flex flex-col">
-          <img src="img/quarto-casal.webp" alt="Apartamento Econômico do Hotel Esplanada" class="w-full h-60 object-cover bg-areia" loading="lazy" />
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">
-              Apartamento Econômico
-            </h3>
-            <p class="mt-2 text-sm text-grafite/80">
-              Excelente custo-benefício para pernoites rápidas, equipes de serviço e representantes comerciais que querem quarto limpo, boa cama e café incluso.
-            </p>
-            <ul class="mt-4 flex flex-wrap gap-2 text-xs text-esplanada">
-              <li class="bg-areia px-2.5 py-1 rounded-md">Ar-condicionado</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">TV</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">Wi-Fi gratuito</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">Estacionamento incluso</li>
-              <li class="bg-areia px-2.5 py-1 rounded-md">Café da manhã incluso</li>
-            </ul>
-            <div class="mt-6 pt-4 border-t border-concreto/15">
-              <button onclick="abrirModal('Apartamento Econômico')" class="w-full sm:w-auto bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-5 py-2.5 rounded-lg transition">
-                Consultar datas e diária
-              </button>
-            </div>
-          </div>
-        </article>
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <figure class="m-0">
+          <img src="img/quarto-casal.webp" alt="Quarto de casal do Hotel Esplanada" class="w-full h-56 object-cover rounded-xl bg-white" loading="lazy" />
+          <figcaption class="mt-2 text-sm text-grafite/75">Quarto de casal.</figcaption>
+        </figure>
+        <figure class="m-0">
+          <img src="img/quarto-duplo.webp" alt="Quarto duplo do Hotel Esplanada" class="w-full h-56 object-cover rounded-xl bg-white" loading="lazy" />
+          <figcaption class="mt-2 text-sm text-grafite/75">Quarto com duas camas.</figcaption>
+        </figure>
+        <figure class="m-0">
+          <img src="img/quarto-detalhe.webp" alt="Detalhe do quarto do Hotel Esplanada" class="w-full h-56 object-cover rounded-xl bg-white" loading="lazy" />
+          <figcaption class="mt-2 text-sm text-grafite/75">TV, frigobar, guarda-roupa e mesa de trabalho.</figcaption>
+        </figure>
       </div>
 
       <!-- Tour 360° do hotel (Google Maps; só carrega ao clicar) -->
@@ -603,7 +590,7 @@
             <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
           </summary>
           <p class="mt-2.5 text-sm text-grafite/80">
-            O valor varia conforme a data, categoria do quarto (Econômico ou Standard) e número de hóspedes. Clique em "Ver disponibilidade" para falar direto com a recepção no WhatsApp ou ligue para (67) 98122-3282.
+            O valor varia conforme a data, configuração do quarto e número de hóspedes. Clique em "Ver disponibilidade" para falar direto com a recepção no WhatsApp ou ligue para (67) 98122-3282.
           </p>
         </details>
 
