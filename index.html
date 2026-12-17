@@ -347,6 +347,29 @@
           </div>
         </article>
       </div>
+
+      <!-- Tour 360° do hotel (Google Maps; só carrega ao clicar) -->
+      <div class="mt-10 bg-white rounded-2xl overflow-hidden border border-concreto/20 shadow-sm">
+        <div class="p-6 md:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Tour 360°</p>
+            <h3 class="mt-1 font-heading font-bold uppercase text-2xl md:text-3xl tracking-wide text-esplanada">Passeie pelo hotel em 360°</h3>
+            <p class="mt-1 text-sm text-grafite/75">Arraste para olhar em todas as direções, como se você estivesse lá.</p>
+          </div>
+        </div>
+        <div class="tour360 relative w-full aspect-[4/3] sm:aspect-[16/9] bg-grafite"
+             data-src="https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1sCAoSHENJQUJJaEFBTlNOaXhESlZtYno3eW44ZzQ0UVE.!2m2!1d-19.1206121!2d-51.7236369!3f80!4f0!5f0.7820865974627469">
+          <img src="img/fachada-dia.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70" loading="lazy" />
+          <button type="button" class="tour360__play absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 text-letreiro bg-grafite/40 hover:bg-grafite/30 transition">
+            <span class="w-20 h-20 rounded-full bg-ambar shadow-xl flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3a9 9 0 0 1 0 18M12 3a9 9 0 0 0 0 18"/><path d="M17 15.5l2-.5-.5 2"/>
+              </svg>
+            </span>
+            <span class="font-heading font-bold uppercase text-xl tracking-wider drop-shadow">Ver o hotel em 360°</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -833,6 +856,20 @@
       });
     });
     document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Tour 360°: o iframe do Google só é carregado quando o visitante clica
+    document.querySelectorAll('.tour360').forEach((box) => {
+      box.querySelector('.tour360__play').addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = box.dataset.src;
+        f.title = 'Tour 360° do Hotel Esplanada';
+        f.className = 'absolute inset-0 w-full h-full border-0';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'no-referrer-when-downgrade';
+        box.replaceChildren(f);
+        rastrearEvento('abriu_tour_360', 'quartos');
+      }, { once: true });
+    });
   </script>
   <script src="js/datepicker.js" defer></script>
   <script src="js/hero-video.js" defer></script>
