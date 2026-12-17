@@ -1,395 +1,831 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hotel Esplanada | Cassilândia – MS</title>
-  <meta name="description" content="Hotel Esplanada em Cassilândia – MS. Quartos confortáveis com ar-condicionado, café da manhã completo, Wi-Fi e estacionamento privativo. Reserve direto pelo WhatsApp.">
-  <meta name="theme-color" content="#2E1119">
-  <meta property="og:title" content="Hotel Esplanada | Cassilândia – MS">
-  <meta property="og:description" content="Conforto, café da manhã caprichado e atendimento acolhedor no coração do Bolsão Sul-Mato-Grossense.">
-  <meta property="og:image" content="img/fachada-por-do-sol.webp">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/fachada-por-do-sol.webp">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Esplanada | Hotel em Cassilândia, MS · Recepção 24h</title>
+  <meta name="description" content="Hotel Esplanada em Cassilândia, MS (Av. Pres. Dutra, 3567). Recepção 24 horas, quartos reformados com ar-condicionado, café da manhã incluso, estacionamento próprio e churrascaria ao lado. Reserve direto no WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#222426" />
+  <link rel="icon" href="img/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/favicon.png" />
+  <meta property="og:image" content="https://hotelesplanada.vercel.app/img/fachada-por-do-sol.webp" />
+  <link rel="stylesheet" href="css/datepicker.css" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hotel Esplanada | Hotel em Cassilândia, MS" />
+  <meta property="og:description" content="Recepção 24h, café da manhã incluso, estacionamento próprio e localização prática em Cassilândia. Reserve direto com a recepção." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Google Fonts: Barlow Condensed (Títulos) + Inter (Corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Tag Manager (descomente e troque GTM-XXXXXXX) -->
+  <!--
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+
+  <!-- Tailwind CSS com a paleta do Hotel Esplanada -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            esplanada: '#4A4137',      // Marrom Esplanada (Primária)
+            concreto: '#837D75',       // Cinza Concreto (Secundária)
+            grafite: '#222426',        // Grafite Estrutura (Escura)
+            letreiro: '#F2F5F7',       // Branco Letreiro (Clara)
+            areia: '#F5F1EB',          // Areia Clara (Fundo)
+            ambar: {
+              DEFAULT: '#C28538',      // Âmbar Acolhedor (Acento / CTA)
+              hover: '#A8712C',
+            }
+          },
+          fontFamily: {
+            heading: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Dados Estruturados: Hotel + FAQPage (SEO Local e GEO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Hotel",
-    "name": "Hotel Esplanada",
-    "image": "img/fachada-por-do-sol.webp",
-    "telephone": "+55 67 98122-3282",
-    "logo": "img/logo-horizontal.webp",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Av. Presidente Dutra, 3567",
-      "addressLocality": "Cassilândia",
-      "addressRegion": "MS",
-      "postalCode": "79540-000",
-      "addressCountry": "BR"
-    },
-    "amenityFeature": [
-      {"@type": "LocationFeatureSpecification", "name": "Café da manhã", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Estacionamento", "value": true},
-      {"@type": "LocationFeatureSpecification", "name": "Ar-condicionado", "value": true}
+    "@graph": [
+      {
+        "@type": "Hotel",
+        "name": "Hotel Esplanada",
+        "description": "Hotel tradicional em Cassilândia, MS, com recepção 24 horas, quartos com ar-condicionado, café da manhã incluso, estacionamento próprio e churrascaria ao lado.",
+        "url": "https://hotelesplanada.vercel.app",
+        "image": "https://hotelesplanada.vercel.app/img/fachada-por-do-sol.webp",
+        "telephone": "+55-67-98122-3282",
+        "email": "reservas.hotelesplanada@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Pres. Dutra, 3567",
+          "addressLocality": "Cassilândia",
+          "addressRegion": "MS",
+          "postalCode": "79540-000",
+          "addressCountry": "BR"
+        },
+        "openingHours": "Mo-Su 00:00-23:59",
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Recepção 24 horas", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Café da manhã incluso", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Estacionamento gratuito", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Ar-condicionado", "value": true }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Onde fica o Hotel Esplanada em Cassilândia?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O Hotel Esplanada fica na Av. Pres. Dutra, 3567, em Cassilândia, MS, com fácil acesso tanto para quem chega pela rodovia quanto para quem precisa resolver compromissos na cidade."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O Hotel Esplanada tem recepção 24 horas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. A recepção funciona 24 horas por dia, facilitando o check-in para quem está viajando pela estrada e chega à noite ou de madrugada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O café da manhã está incluso na diária?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim, o café da manhã está incluso na diária e começa a ser servido cedo, pensado também para viajantes a trabalho que saem nas primeiras horas do dia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como faço a reserva no Hotel Esplanada?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A reserva é feita direto com a recepção pelo WhatsApp ou telefone (67) 98122-3282, sem taxas de intermediários."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
 </head>
-<body>
 
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<body class="font-sans bg-white text-grafite antialiased pb-16 md:pb-0">
+  <!-- Google Tag Manager (noscript) -->
+  <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
 
-<header class="nav" id="topo">
-  <div class="nav__inner">
-    <a href="#inicio" class="brand" aria-label="Hotel Esplanada — início">
-      <img class="brand__logo" src="img/logo-horizontal-sm.webp" alt="Esplanada Hotel" width="640" height="103">
-    </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#sobre">O Hotel</a>
-      <a href="#quartos">Acomodações</a>
-      <a href="#cafe">Café da manhã</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#localizacao">Localização</a>
-    </nav>
-    <a href="#reservar" class="btn btn--gold btn--sm nav__cta">Reservar</a>
-    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
-      <span></span><span></span>
-    </button>
-  </div>
-  <div class="menu-mobile" id="menu-mobile" hidden>
-    <a href="#sobre">O Hotel</a>
-    <a href="#quartos">Acomodações</a>
-    <a href="#cafe">Café da manhã</a>
-    <a href="#galeria">Galeria</a>
-    <a href="#localizacao">Localização</a>
-    <a href="#reservar" class="btn btn--gold">Reservar agora</a>
-  </div>
-</header>
+  <!-- 0. HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-concreto/20">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="font-heading font-extrabold text-2xl uppercase tracking-wider text-esplanada">
+        Hotel Esplanada
+      </a>
 
-<main id="conteudo">
+      <nav class="hidden lg:flex items-center gap-6 whitespace-nowrap text-sm font-medium text-concreto">
+        <a href="#hotel" class="hover:text-esplanada transition">O hotel</a>
+        <a href="#quartos" class="hover:text-esplanada transition">Quartos</a>
+        <a href="#cafe" class="hover:text-esplanada transition">Café da manhã</a>
+        <a href="#galeria" class="hover:text-esplanada transition">Galeria</a>
+        <a href="#como-chegar" class="hover:text-esplanada transition">Como chegar</a>
+        <a href="#faq" class="hover:text-esplanada transition">Perguntas</a>
+        <a href="#contato" class="hover:text-esplanada transition">Contato</a>
+      </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="hero__media" aria-hidden="true">
-      <img src="img/fachada-por-do-sol.webp" alt="" fetchpriority="high">
-      <video class="hero__video" muted playsinline loop preload="none" disablepictureinpicture
+      <div class="flex items-center gap-2">
+        <a href="tel:+5567981223282" data-track="telefone_header" class="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-esplanada hover:text-grafite transition">
+          Ligar
+        </a>
+        <button onclick="abrirModal()" class="bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-4 py-2 rounded-lg transition">
+          Reservar
+        </button>
+        <button id="btnMenuMobile" class="lg:hidden p-2 text-esplanada" aria-label="Abrir menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menuMobile" class="hidden lg:hidden bg-white border-t border-concreto/20 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#hotel" class="block py-1 text-esplanada">O hotel</a>
+      <a href="#quartos" class="block py-1 text-esplanada">Quartos</a>
+      <a href="#cafe" class="block py-1 text-esplanada">Café da manhã</a>
+      <a href="#avaliacoes" class="block py-1 text-esplanada">Avaliações</a>
+      <a href="#galeria" class="block py-1 text-esplanada">Galeria</a>
+      <a href="#como-chegar" class="block py-1 text-esplanada">Como chegar</a>
+      <a href="#faq" class="block py-1 text-esplanada">Perguntas</a>
+      <a href="#contato" class="block py-1 text-esplanada">Contato</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section class="relative bg-grafite text-letreiro overflow-hidden">
+    <div class="absolute inset-0" aria-hidden="true">
+      <img src="img/fachada-por-do-sol.webp" alt="" class="w-full h-full object-cover" fetchpriority="high" />
+      <video class="hero-video" muted playsinline loop preload="none" disablepictureinpicture
         data-src-desktop="video/hero-720.mp4" data-src-mobile="video/hero-480.mp4"></video>
     </div>
-    <button type="button" class="hero__toggle" aria-label="Pausar vídeo de fundo" hidden>
+    <div class="absolute inset-0 bg-gradient-to-r from-grafite/90 via-esplanada/60 to-grafite/50"></div>
+    <button type="button" class="hero-toggle" aria-label="Pausar vídeo de fundo" hidden>
       <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
       <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
     </button>
-    <div class="hero__content">
-      <p class="eyebrow reveal">Cassilândia · Mato Grosso do Sul</p>
-      <h1 class="hero__title reveal">Hospitalidade que<br><em>faz você voltar</em></h1>
-      <p class="hero__lead reveal">Quartos amplos, café da manhã caprichado e o atendimento acolhedor de quem recebe bem há muitos anos.</p>
-      <div class="hero__actions reveal">
-        <a href="#reservar" class="btn btn--gold">Verificar disponibilidade</a>
-        <a href="#quartos" class="btn btn--ghost">Conhecer os quartos</a>
-      </div>
-    </div>
-    <a href="#reservar" class="hero__scroll" aria-label="Rolar para reservar"><span></span></a>
-  </section>
 
-  <!-- RESERVA -->
-  <section class="booking" id="reservar" aria-labelledby="booking-title">
-    <form class="booking__form" id="booking-form" novalidate>
-      <h2 class="booking__title" id="booking-title">Reserve direto <span>com o hotel</span></h2>
-      <div class="field">
-        <label for="checkin-btn">Entrada</label>
-        <button type="button" class="date-trigger is-empty" id="checkin-btn" data-dp="in" aria-haspopup="dialog" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          <span class="date-trigger__value">Adicionar data</span>
-        </button>
-        <input type="hidden" id="checkin" name="checkin">
-      </div>
-      <div class="field">
-        <label for="checkout-btn">Saída</label>
-        <button type="button" class="date-trigger is-empty" id="checkout-btn" data-dp="out" aria-haspopup="dialog" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          <span class="date-trigger__value">Adicionar data</span>
-        </button>
-        <input type="hidden" id="checkout" name="checkout">
-      </div>
-      <div class="field">
-        <label for="hospedes">Hóspedes</label>
-        <select id="hospedes" name="hospedes">
-          <option value="1">1 adulto</option>
-          <option value="2" selected>2 adultos</option>
-          <option value="3">3 adultos</option>
-          <option value="4">4 ou mais</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="quarto">Acomodação</label>
-        <select id="quarto" name="quarto">
-          <option>Sem preferência</option>
-          <option>Apartamento Casal</option>
-          <option>Apartamento Duplo</option>
-          <option>Apartamento Triplo</option>
-        </select>
-      </div>
-      <button type="submit" class="btn btn--wine booking__submit">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
-        Consultar pelo WhatsApp
-      </button>
-      <p class="booking__note" id="booking-note" role="status">Melhor tarifa garantida reservando direto. Resposta rápida em horário comercial.</p>
-    </form>
-  </section>
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24">
+      <p class="text-xs uppercase tracking-widest text-ambar font-semibold mb-3">
+        Cassilândia · Mato Grosso do Sul
+      </p>
+      <h1 class="font-heading font-bold uppercase text-4xl md:text-6xl tracking-wide max-w-2xl leading-[1.05] text-letreiro">
+        Hotel Esplanada — Hotel em Cassilândia com recepção 24 horas
+      </h1>
+      <p class="mt-4 text-letreiro/85 text-base md:text-lg max-w-2xl">
+        Na Av. Pres. Dutra, 3567. Quartos com ar-condicionado, café da manhã incluso, estacionamento próprio e churrascaria ao lado.
+      </p>
 
-  <!-- SOBRE -->
-  <section class="section about" id="sobre">
-    <div class="container about__grid">
-      <div class="about__media reveal">
-        <img src="img/fachada-dia.webp" alt="Fachada do Hotel Esplanada com estacionamento privativo e jardim" loading="lazy" width="1280" height="612">
-        <img class="about__media-inset" src="img/entrada-noite.webp" alt="Pórtico iluminado da entrada do Hotel Esplanada à noite" loading="lazy" width="680" height="510">
+      <div class="mt-5 inline-flex items-center gap-2 bg-esplanada/70 border border-letreiro/15 backdrop-blur px-3.5 py-1.5 rounded-full text-sm text-letreiro">
+        <span>Tradição em Cassilândia · Quartos reformados · Reserva direta</span>
       </div>
-      <div class="about__text">
-        <p class="eyebrow eyebrow--wine reveal">O Hotel</p>
-        <h2 class="title reveal">Seu ponto de descanso <em>no Bolsão</em></h2>
-        <p class="reveal">Na Avenida Presidente Dutra, uma das principais vias de Cassilândia, o Hotel Esplanada recebe quem chega a trabalho, para o agronegócio, eventos ou para visitar a família. Um prédio térreo e amplo, cercado de verde, com estacionamento privativo e fácil acesso para quem vem pela estrada.</p>
-        <p class="reveal">Aqui o essencial é feito com cuidado: quarto limpo e silencioso, cama arrumada, ar-condicionado gelando e um café da manhã que já começa o dia bem.</p>
-        <ul class="stats reveal">
-          <li><strong>24h</strong><span>Recepção</span></li>
-          <li><strong>100%</strong><span>Quartos climatizados</span></li>
-          <li><strong>Grátis</strong><span>Wi-Fi e estacionamento</span></li>
-        </ul>
-      </div>
+
+      <!-- Barra rápida de disponibilidade -->
+      <input type="hidden" id="dpCheckin" />
+      <input type="hidden" id="dpCheckout" />
+      <form id="heroForm" class="mt-8 bg-white text-grafite p-4 rounded-xl shadow-2xl border border-concreto/20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl">
+        <div>
+          <label for="heroCheckinBtn" class="block text-xs font-semibold text-concreto uppercase">Check-in</label>
+          <button type="button" id="heroCheckinBtn" class="date-trigger is-empty mt-1" data-dp="in" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="date-trigger__value">Adicionar data</span></button>
+        </div>
+        <div>
+          <label for="heroCheckoutBtn" class="block text-xs font-semibold text-concreto uppercase">Check-out</label>
+          <button type="button" id="heroCheckoutBtn" class="date-trigger is-empty mt-1" data-dp="out" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="date-trigger__value">Adicionar data</span></button>
+        </div>
+        <div>
+          <label for="heroHospedes" class="block text-xs font-semibold text-concreto uppercase">Hóspedes</label>
+          <select id="heroHospedes" class="mt-1 w-full border border-concreto/40 rounded-lg px-3 py-2 text-sm text-grafite focus:outline-none focus:ring-2 focus:ring-esplanada">
+            <option value="1 pessoa">1 pessoa</option>
+            <option value="2 pessoas" selected>2 pessoas</option>
+            <option value="3 pessoas">3 pessoas</option>
+            <option value="4 pessoas">4 pessoas</option>
+            <option value="5 ou mais pessoas">5 ou mais</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full bg-ambar hover:bg-ambar-hover text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition">
+            Ver disponibilidade
+          </button>
+        </div>
+      </form>
+      <p class="mt-3 text-xs text-letreiro/75">
+        A recepção responde direto no WhatsApp com a disponibilidade e o valor da diária — ou ligue no (67) 98122-3282.
+      </p>
     </div>
   </section>
 
-  <!-- QUARTOS -->
-  <section class="section rooms" id="quartos">
-    <div class="container">
-      <header class="section__head">
-        <p class="eyebrow eyebrow--wine reveal">Acomodações</p>
-        <h2 class="title reveal">Quartos pensados <em>para descansar</em></h2>
-        <p class="section__lead reveal">Todos os apartamentos contam com ar-condicionado, TV de tela plana, frigobar, mesa de trabalho, enxoval completo e banheiro privativo.</p>
-      </header>
+  <!-- 2. O HOTEL -->
+  <section id="hotel" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-ambar font-semibold">O hotel</p>
+        <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada leading-tight">
+          Praticidade, conforto e atendimento 24 horas em Cassilândia
+        </h2>
+        <p class="mt-4 text-grafite/80 leading-relaxed">
+          Localizado na Av. Pres. Dutra, 3567, o Hotel Esplanada une acesso rápido para quem chega pela rodovia com a comodidade de estar dentro da cidade. É a escolha certa tanto para quem está a trabalho na região quanto para famílias em viagem.
+        </p>
+        <p class="mt-3 text-grafite/80 leading-relaxed">
+          Com estrutura renovada, estacionamento próprio e churrascaria interligada ao lado, você chega, descansa em um quarto limpo e climatizado, faz sua refeição sem precisar sair de carro e acorda com café da manhã servido cedo.
+        </p>
 
-      <div class="rooms__grid">
-        <article class="room reveal">
-          <div class="room__media">
-            <img src="img/quarto-casal.webp" alt="Apartamento Casal com cama de casal, mesa de trabalho e TV" loading="lazy" width="1200" height="900">
-            <span class="room__tag">Até 2 pessoas</span>
+        <!-- 4 Destaques -->
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="p-4 bg-areia rounded-xl border border-concreto/20">
+            <p class="font-heading font-bold uppercase text-2xl text-esplanada">24 horas</p>
+            <p class="text-xs text-concreto mt-0.5">Recepção aberta dia e noite</p>
           </div>
-          <div class="room__body">
-            <h3>Apartamento Casal</h3>
-            <p>Cama de casal, mesa de trabalho com duas cadeiras e janela com veneziana para um sono sem claridade.</p>
-            <ul class="room__features">
-              <li>Cama de casal</li><li>Mesa de trabalho</li><li>Frigobar</li>
-            </ul>
-            <a href="#reservar" class="room__link" data-room="Apartamento Casal">Consultar disponibilidade <span aria-hidden="true">→</span></a>
+          <div class="p-4 bg-areia rounded-xl border border-concreto/20">
+            <p class="font-heading font-bold uppercase text-2xl text-esplanada">Incluso</p>
+            <p class="text-xs text-concreto mt-0.5">Café da manhã a partir das 5h</p>
           </div>
-        </article>
-
-        <article class="room reveal">
-          <div class="room__media">
-            <img src="img/quarto-duplo.webp" alt="Apartamento Duplo com duas camas de solteiro e poltrona vermelha" loading="lazy" width="1200" height="900">
-            <span class="room__tag">Até 2 pessoas</span>
+          <div class="p-4 bg-areia rounded-xl border border-concreto/20">
+            <p class="font-heading font-bold uppercase text-2xl text-esplanada">Próprio</p>
+            <p class="text-xs text-concreto mt-0.5">Estacionamento gratuito no local</p>
           </div>
-          <div class="room__body">
-            <h3>Apartamento Duplo</h3>
-            <p>Duas camas de solteiro e poltrona estofada. Ideal para colegas de trabalho e viagens em dupla.</p>
-            <ul class="room__features">
-              <li>2 camas de solteiro</li><li>Poltrona</li><li>TV tela plana</li>
-            </ul>
-            <a href="#reservar" class="room__link" data-room="Apartamento Duplo">Consultar disponibilidade <span aria-hidden="true">→</span></a>
+          <div class="p-4 bg-areia rounded-xl border border-concreto/20">
+            <p class="font-heading font-bold uppercase text-2xl text-esplanada">Ao lado</p>
+            <p class="text-xs text-concreto mt-0.5">Churrascaria e restaurante anexos</p>
           </div>
-        </article>
-
-        <article class="room reveal">
-          <div class="room__media">
-            <img src="img/quarto-triplo.webp" alt="Apartamento Triplo com cama de casal, cama de solteiro e poltrona" loading="lazy" width="1200" height="900">
-            <span class="room__tag">Até 3 pessoas</span>
-          </div>
-          <div class="room__body">
-            <h3>Apartamento Triplo</h3>
-            <p>Amplo, com cama de casal e cama de solteiro. Perfeito para famílias e pequenos grupos.</p>
-            <ul class="room__features">
-              <li>Casal + solteiro</li><li>Espaço amplo</li><li>Guarda-roupa</li>
-            </ul>
-            <a href="#reservar" class="room__link" data-room="Apartamento Triplo">Consultar disponibilidade <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMODIDADES -->
-  <section class="amenities" aria-labelledby="amen-title">
-    <div class="container">
-      <h2 class="visually-hidden" id="amen-title">Comodidades</h2>
-      <ul class="amenities__list">
-        <li class="reveal"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><span>Wi-Fi gratuito</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><span>Estacionamento privativo</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M4.9 18 19.1 6M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5"/></svg><span>Ar-condicionado</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2c0 1.5 1 1.5 1 3M12 2c0 1.5 1 1.5 1 3"/></svg><span>Café da manhã incluso</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>TV de tela plana</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recepção 24 horas</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CAFÉ -->
-  <section class="section breakfast" id="cafe">
-    <div class="breakfast__media reveal">
-      <img src="img/cafe-da-manha.webp" alt="Salão do café da manhã com buffet de frutas, pães, cereais e mesas" loading="lazy" width="1200" height="900">
-    </div>
-    <div class="breakfast__card reveal">
-      <p class="eyebrow">Café da manhã</p>
-      <h2 class="title title--light">Comece o dia <em>com sabor</em></h2>
-      <p>Servido todas as manhãs em um salão claro e arejado: frutas da estação, pães, bolos caseiros, frios, cereais, sucos, café fresquinho e quitutes quentes.</p>
-      <dl class="breakfast__hours">
-        <div><dt>Segunda a sábado</dt><dd>6h às 9h</dd></div>
-        <div><dt>Domingos e feriados</dt><dd>6h30 às 9h30</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- GALERIA -->
-  <section class="section gallery" id="galeria">
-    <div class="container">
-      <header class="section__head">
-        <p class="eyebrow eyebrow--wine reveal">Galeria</p>
-        <h2 class="title reveal">Um olhar <em>por dentro</em></h2>
-      </header>
-      <div class="gallery__grid">
-        <button class="g g--wide reveal" data-index="0"><img src="img/fachada-por-do-sol.webp" alt="Fachada do hotel ao pôr do sol" loading="lazy"></button>
-        <button class="g reveal" data-index="1"><img src="img/entrada-noite.webp" alt="Entrada iluminada à noite" loading="lazy"></button>
-        <button class="g reveal" data-index="2"><img src="img/quarto-triplo.webp" alt="Apartamento Triplo" loading="lazy"></button>
-        <button class="g g--wide reveal" data-index="3"><img src="img/cafe-da-manha.webp" alt="Salão do café da manhã" loading="lazy"></button>
-        <button class="g reveal" data-index="4"><img src="img/quarto-duplo.webp" alt="Apartamento Duplo" loading="lazy"></button>
-        <button class="g reveal" data-index="5"><img src="img/quarto-detalhe.webp" alt="TV, frigobar e mesa de trabalho do quarto" loading="lazy"></button>
-        <button class="g g--wide reveal" data-index="6"><img src="img/fachada-dia.webp" alt="Fachada e estacionamento" loading="lazy"></button>
-        <button class="g reveal" data-index="7"><img src="img/quarto-casal.webp" alt="Apartamento Casal" loading="lazy"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEPOIMENTOS -->
-  <section class="section quotes" aria-labelledby="quotes-title">
-    <div class="container">
-      <header class="section__head section__head--center">
-        <p class="eyebrow reveal">Hóspedes</p>
-        <h2 class="title title--light reveal" id="quotes-title">O que mais <em>elogiam</em></h2>
-      </header>
-      <ul class="quotes__list">
-        <li class="reveal"><span class="quotes__icon">✦</span><h3>Limpeza</h3><p>Quartos e enxoval sempre impecáveis, arrumados todos os dias.</p></li>
-        <li class="reveal"><span class="quotes__icon">✦</span><h3>Atendimento</h3><p>Equipe atenciosa, que resolve rápido e trata o hóspede pelo nome.</p></li>
-        <li class="reveal"><span class="quotes__icon">✦</span><h3>Café da manhã</h3><p>Variado, com frutas frescas, bolos caseiros e reposição constante.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- LOCALIZAÇÃO -->
-  <section class="section location" id="localizacao">
-    <div class="container location__grid">
-      <div class="location__info">
-        <p class="eyebrow eyebrow--wine reveal">Localização</p>
-        <h2 class="title reveal">Fácil de chegar, <em>bom de ficar</em></h2>
-        <address class="reveal">
-          <strong>Hotel Esplanada</strong><br>
-          Av. Presidente Dutra, 3567<br>
-          Cassilândia – MS · CEP 79540-000
-        </address>
-        <ul class="contact reveal">
-          <li><span>Telefone e WhatsApp</span><p><a href="#" data-phone></a> · <a href="#" data-whats target="_blank" rel="noopener">enviar mensagem</a></p></li>
-          <li><span>Check-in / Check-out</span><p>A partir das 12h · até as 12h</p></li>
-        </ul>
-        <div class="location__actions reveal">
-          <a class="btn btn--wine" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Esplanada+Av.+Presidente+Dutra+3567+Cassil%C3%A2ndia+MS" target="_blank" rel="noopener">Como chegar</a>
         </div>
       </div>
-      <div class="location__map reveal">
-        <iframe title="Mapa do Hotel Esplanada em Cassilândia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Hotel+Esplanada,+Av.+Presidente+Dutra,+3567,+Cassil%C3%A2ndia+-+MS&output=embed"></iframe>
+
+      <!-- Grade de 3 fotos -->
+      <div class="grid grid-cols-2 gap-3">
+        <img src="img/fachada-dia.webp" alt="Fachada do Hotel Esplanada em Cassilândia" class="col-span-2 w-full h-56 object-cover rounded-xl bg-areia" loading="lazy" />
+        <img src="img/entrada-noite.webp" alt="Entrada iluminada do Hotel Esplanada à noite" class="w-full h-40 object-cover rounded-xl bg-areia" loading="lazy" />
+        <img src="img/quarto-detalhe.webp" alt="Quarto do Hotel Esplanada com TV, frigobar e mesa de trabalho" class="w-full h-40 object-cover rounded-xl bg-areia" loading="lazy" />
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta">
-    <div class="cta__inner reveal">
-      <img class="cta__mark" src="img/logo-monograma.webp" alt="" width="424" height="295" loading="lazy">
-      <h2 class="title title--light">Sua próxima estadia em Cassilândia <em>começa aqui</em></h2>
-      <a href="#reservar" class="btn btn--gold">Reservar agora</a>
+  <!-- 3. ACOMODAÇÕES -->
+  <section id="quartos" class="py-16 md:py-20 bg-areia border-y border-concreto/20">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Acomodações</p>
+      <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
+        Quartos para descanso e trabalho
+      </h2>
+      <p class="mt-2 text-grafite/75 max-w-2xl">
+        Opções individuais, casal, duplo ou família. A recepção indica a configuração ideal para o seu perfil e orçamento.
+      </p>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-8">
+        <!-- Card 1 -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-concreto/20 shadow-sm flex flex-col">
+          <img src="img/quarto-triplo.webp" alt="Apartamento Standard do Hotel Esplanada" class="w-full h-60 object-cover bg-areia" loading="lazy" />
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">
+              Apartamento Standard (Reformado)
+            </h3>
+            <p class="mt-2 text-sm text-grafite/80">
+              Ambiente moderno, silencioso e bem iluminado, ideal para quem busca mais conforto após um dia de viagem ou trabalho em Cassilândia.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs text-esplanada">
+              <li class="bg-areia px-2.5 py-1 rounded-md">Ar-condicionado</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">TV</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">Frigobar</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">Wi-Fi rápido</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">Café da manhã incluso</li>
+            </ul>
+            <div class="mt-6 pt-4 border-t border-concreto/15">
+              <button onclick="abrirModal('Apartamento Standard')" class="w-full sm:w-auto bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                Consultar datas e diária
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white rounded-2xl overflow-hidden border border-concreto/20 shadow-sm flex flex-col">
+          <img src="img/quarto-casal.webp" alt="Apartamento Econômico do Hotel Esplanada" class="w-full h-60 object-cover bg-areia" loading="lazy" />
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">
+              Apartamento Econômico
+            </h3>
+            <p class="mt-2 text-sm text-grafite/80">
+              Excelente custo-benefício para pernoites rápidas, equipes de serviço e representantes comerciais que querem quarto limpo, boa cama e café incluso.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs text-esplanada">
+              <li class="bg-areia px-2.5 py-1 rounded-md">Ar-condicionado</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">TV</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">Wi-Fi gratuito</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">Estacionamento incluso</li>
+              <li class="bg-areia px-2.5 py-1 rounded-md">Café da manhã incluso</li>
+            </ul>
+            <div class="mt-6 pt-4 border-t border-concreto/15">
+              <button onclick="abrirModal('Apartamento Econômico')" class="w-full sm:w-auto bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                Consultar datas e diária
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
-</main>
 
-<footer class="footer">
-  <div class="container footer__grid">
-    <div class="footer__brand">
-      <img class="footer__logo" src="img/logo-horizontal-sm.webp" alt="Esplanada Hotel" width="640" height="103" loading="lazy">
-    </div>
-    <div>
-      <h3>Endereço</h3>
-      <p>Av. Presidente Dutra, 3567<br>Cassilândia – MS<br>CEP 79540-000</p>
-    </div>
-    <div>
-      <h3>Contato</h3>
-      <p><a href="#" data-phone></a><br><a href="#" data-whats target="_blank" rel="noopener">WhatsApp</a></p>
-    </div>
-    <div>
-      <h3>Navegue</h3>
-      <p><a href="#quartos">Acomodações</a><br><a href="#cafe">Café da manhã</a><br><a href="#localizacao">Localização</a></p>
-    </div>
-  </div>
-  <p class="footer__legal">© <span id="ano"></span> Hotel Esplanada · Cassilândia – MS</p>
-</footer>
+  <!-- 4. COMODIDADES -->
+  <section class="py-16 max-w-6xl mx-auto px-4">
+    <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Comodidades</p>
+    <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
+      O que o hotel oferece
+    </h2>
 
-<a class="whats-float" href="#" data-whats-float target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
-</a>
+    <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-sm">
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Recepção 24 horas</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Café da manhã incluso</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Estacionamento próprio</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Wi-Fi gratuito</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Ar-condicionado</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> TV e frigobar</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Churrascaria ao lado</div>
+      <div class="p-3.5 rounded-xl border border-concreto/25 bg-white text-grafite"><span class="text-ambar font-bold mr-1">✓</span> Fácil acesso na Av. Pres. Dutra</div>
+      <div class="p-3.5 rounded-xl border border-concreto/20 bg-areia/70 text-concreto">✕ Não possui piscina</div>
+      <div class="p-3.5 rounded-xl border border-concreto/20 bg-areia/70 text-concreto">✕ Não possui academia</div>
+    </div>
+  </section>
 
-<!-- Calendário de reserva -->
-<div class="dp" id="datepicker" role="dialog" aria-modal="true" aria-labelledby="dp-title" hidden>
-  <div class="dp__backdrop" data-dp-close></div>
-  <div class="dp__panel">
-    <div class="dp__handle" aria-hidden="true"></div>
-    <header class="dp__head">
+  <!-- 5. GASTRONOMIA -->
+  <section id="cafe" class="py-16 md:py-20 bg-areia border-y border-concreto/20">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
       <div>
-        <h3 class="dp__title" id="dp-title">Quando você chega?</h3>
-        <p class="dp__sub" id="dp-sub">Escolha a data de entrada</p>
+        <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Gastronomia</p>
+        <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada leading-tight">
+          Café da manhã incluso (a partir das 5h) e churrascaria ao lado
+        </h2>
+        <p class="mt-4 text-grafite/80 leading-relaxed">
+          Nosso café da manhã é preparado para quem precisa pegar a estrada cedo ou começar o expediente com energia. Servido das <strong class="text-esplanada">05h00 às 08h30</strong> (horário de MS), já está incluso na diária.
+        </p>
+        <ul class="mt-5 space-y-2 text-sm text-grafite/85">
+          <li><strong class="text-esplanada">• Pães, frios e queijos</strong> fresquinhos todos os dias</li>
+          <li><strong class="text-esplanada">• Bolos caseiros e acompanhamentos</strong> variados</li>
+          <li><strong class="text-esplanada">• Frutas da estação, sucos, café e leite</strong></li>
+          <li><strong class="text-esplanada">• Almoço e jantar com praticidade:</strong> churrascaria e restaurante interligados ao lado do hotel</li>
+        </ul>
       </div>
-      <button type="button" class="dp__close" data-dp-close aria-label="Fechar calendário">
-        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </header>
-    <div class="dp__week dp__week--sticky" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
-    <div class="dp__body">
-      <div class="dp__nav">
-        <button type="button" class="dp__prev" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <button type="button" class="dp__next" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      <div class="grid grid-cols-2 gap-3">
+        <img src="img/cafe-da-manha.webp" alt="Salão e buffet do café da manhã do Hotel Esplanada" class="col-span-2 w-full h-72 md:h-96 object-cover rounded-xl bg-white" loading="lazy" />
       </div>
-      <div class="dp__months"></div>
     </div>
-    <footer class="dp__foot">
-      <button type="button" class="dp__clear">Limpar datas</button>
-      <button type="button" class="btn btn--wine dp__confirm">Confirmar</button>
-    </footer>
+  </section>
+
+  <!-- 6. AVALIAÇÕES RECENTES -->
+  <section id="avaliacoes" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Avaliações</p>
+        <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
+          Avaliado por quem se hospeda
+        </h2>
+      </div>
+      <a href="https://maps.google.com/?q=Hotel+Esplanada+Cassilandia+MS" target="_blank" rel="noopener" class="text-sm font-semibold text-ambar hover:text-ambar-hover transition">
+        Ver avaliações no Google →
+      </a>
+    </div>
+
+    <p class="mt-3 text-grafite/75 max-w-2xl">Leia as avaliações reais de quem já se hospedou com a gente no Google. Estes são os pontos que o hotel faz questão de entregar em toda estadia:</p>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl border border-concreto/20 bg-white shadow-sm">
+        <p class="font-heading font-bold uppercase text-xl text-esplanada">Quarto limpo e silencioso</p>
+        <p class="mt-2 text-sm text-grafite/80 leading-relaxed">Quartos reformados, climatizados e arrumados todos os dias para você descansar de verdade.</p>
+      </div>
+      <div class="p-6 rounded-2xl border border-concreto/20 bg-white shadow-sm">
+        <p class="font-heading font-bold uppercase text-xl text-esplanada">Café cedo para quem pega estrada</p>
+        <p class="mt-2 text-sm text-grafite/80 leading-relaxed">Servido a partir das 5h, já incluso na diária — ideal para quem trabalha na região.</p>
+      </div>
+      <div class="p-6 rounded-2xl border border-concreto/20 bg-white shadow-sm">
+        <p class="font-heading font-bold uppercase text-xl text-esplanada">Recepção 24 horas</p>
+        <p class="mt-2 text-sm text-grafite/80 leading-relaxed">Chegou tarde pela estrada? Tem sempre alguém para receber você, a qualquer hora.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GALERIA -->
+  <section id="galeria" class="py-16 bg-areia border-y border-concreto/20">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Galeria</p>
+      <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
+        Conheça nossa estrutura
+      </h2>
+
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <img src="img/fachada-por-do-sol.webp" alt="Fachada do Hotel Esplanada ao pôr do sol" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/entrada-noite.webp" alt="Entrada iluminada à noite" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/quarto-triplo.webp" alt="Apartamento com cama de casal e solteiro" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/cafe-da-manha.webp" alt="Salão do café da manhã" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/quarto-duplo.webp" alt="Apartamento com duas camas de solteiro" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/quarto-detalhe.webp" alt="TV, frigobar e mesa de trabalho do quarto" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/fachada-dia.webp" alt="Fachada e estacionamento próprio" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+        <img src="img/quarto-casal.webp" alt="Apartamento com cama de casal" class="w-full h-44 object-cover rounded-xl bg-white" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COMO CHEGAR -->
+  <section id="como-chegar" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Localização</p>
+        <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
+          Como chegar ao Hotel Esplanada
+        </h2>
+        <p class="mt-4 text-grafite font-medium">
+          Av. Pres. Dutra, 3567<br />
+          Cassilândia, MS · CEP 79540-000
+        </p>
+
+        <div class="mt-6 space-y-2.5 text-sm border-t border-concreto/20 pt-5">
+          <div class="flex justify-between">
+            <span class="text-concreto">Centro comercial de Cassilândia</span>
+            <span class="font-semibold text-esplanada">Fácil acesso local</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-concreto">Aeroporto Municipal de Cassilândia</span>
+            <span class="font-semibold text-esplanada">~5 min de carro</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-concreto">Itajá (GO)</span>
+            <span class="font-semibold text-esplanada">~25 min</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-concreto">Lagoa Santa (GO) · Águas Termais</span>
+            <span class="font-semibold text-esplanada">~45 min</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-concreto">Paranaíba (MS)</span>
+            <span class="font-semibold text-esplanada">~1h15</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-concreto">Chapadão do Sul (MS)</span>
+            <span class="font-semibold text-esplanada">~1h35</span>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://maps.google.com/?q=Hotel+Esplanada+Av.+Pres.+Dutra+3567+Cassilandia+MS" target="_blank" rel="noopener" class="bg-esplanada hover:bg-grafite text-letreiro text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+            Abrir no Google Maps
+          </a>
+          <a href="https://waze.com/ul?q=Hotel+Esplanada+Cassilandia+MS" target="_blank" rel="noopener" class="border border-concreto/40 hover:bg-areia text-esplanada text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+            Ir pelo Waze
+          </a>
+        </div>
+      </div>
+
+      <!-- Mapa incorporado -->
+      <div class="w-full h-80 md:h-96 rounded-2xl overflow-hidden border border-concreto/25 bg-areia">
+        <iframe
+          title="Mapa Hotel Esplanada Cassilândia"
+          src="https://www.google.com/maps?q=Hotel+Esplanada+Av.+Pres.+Dutra+3567+Cassilandia+MS&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FICHA TÉCNICA + FAQ -->
+  <section id="faq" class="py-16 md:py-20 bg-areia border-y border-concreto/20">
+    <div class="max-w-4xl mx-auto px-4">
+      <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Antes de reservar</p>
+      <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-esplanada">
+        Ficha técnica e perguntas frequentes
+      </h2>
+      <p class="mt-3 text-sm text-grafite/80">
+        O Hotel Esplanada fica na Av. Pres. Dutra, 3567, em Cassilândia (MS). Oferece recepção 24 horas, café da manhã incluso, estacionamento próprio, Wi-Fi gratuito e churrascaria anexa. Reservas diretas pelo WhatsApp ou telefone (67) 98122-3282.
+      </p>
+
+      <!-- Ficha técnica resumida -->
+      <div class="mt-8 bg-white rounded-2xl border border-concreto/20 overflow-hidden">
+        <dl class="divide-y divide-concreto/15 text-sm">
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Nome</dt><dd class="col-span-2 text-grafite/80">Hotel Esplanada</dd></div>
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Endereço</dt><dd class="col-span-2 text-grafite/80">Av. Pres. Dutra, 3567 · Cassilândia, MS · CEP 79540-000</dd></div>
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Recepção</dt><dd class="col-span-2 text-grafite/80">24 horas por dia</dd></div>
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Café da manhã</dt><dd class="col-span-2 text-grafite/80">Incluso na diária (05h00 às 08h30 — horário de MS)</dd></div>
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Estacionamento</dt><dd class="col-span-2 text-grafite/80">Gratuito e próprio no hotel</dd></div>
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Alimentação</dt><dd class="col-span-2 text-grafite/80">Churrascaria e restaurante ao lado</dd></div>
+          <div class="grid grid-cols-3 p-3.5"><dt class="font-semibold text-esplanada">Reservas</dt><dd class="col-span-2 text-grafite/80">WhatsApp e telefone (67) 98122-3282</dd></div>
+        </dl>
+      </div>
+
+      <!-- Perguntas Frequentes -->
+      <div class="mt-8 space-y-3">
+        <details class="group bg-white rounded-xl border border-concreto/20 p-4" open>
+          <summary class="font-semibold text-esplanada cursor-pointer list-none flex justify-between items-center">
+            Onde fica o Hotel Esplanada em Cassilândia?
+            <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-grafite/80">
+            Fica na Av. Pres. Dutra, 3567, em Cassilândia, MS — dentro da cidade, com acesso rápido tanto para o comércio local quanto para quem está de passagem pelas rodovias da região.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-concreto/20 p-4">
+          <summary class="font-semibold text-esplanada cursor-pointer list-none flex justify-between items-center">
+            A recepção funciona 24 horas? Posso chegar de madrugada?
+            <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-grafite/80">
+            Sim, a recepção funciona 24 horas. Caso vá chegar após as 18h (horário de Mato Grosso do Sul, 1h a menos que Brasília), avise nossa recepção pelo WhatsApp para mantermos sua reserva garantida.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-concreto/20 p-4">
+          <summary class="font-semibold text-esplanada cursor-pointer list-none flex justify-between items-center">
+            O café da manhã e o estacionamento estão inclusos na diária?
+            <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-grafite/80">
+            Sim. Tanto o café da manhã (servido cedo, das 05h00 às 08h30 no horário de MS) quanto o estacionamento próprio do hotel já estão inclusos sem custo adicional.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-concreto/20 p-4">
+          <summary class="font-semibold text-esplanada cursor-pointer list-none flex justify-between items-center">
+            Quanto custa a diária e como faço para reservar?
+            <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-grafite/80">
+            O valor varia conforme a data, categoria do quarto (Econômico ou Standard) e número de hóspedes. Clique em "Ver disponibilidade" para falar direto com a recepção no WhatsApp ou ligue para (67) 98122-3282.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-concreto/20 p-4">
+          <summary class="font-semibold text-esplanada cursor-pointer list-none flex justify-between items-center">
+            O hotel é uma boa opção para quem viaja a trabalho?
+            <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-grafite/80">
+            Sim. Atendemos muitos representantes comerciais, técnicos e equipes em serviço. Oferecemos Wi-Fi gratuito, café da manhã a partir das 5h, estacionamento próprio, recepção 24h e emissão de nota fiscal.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-xl border border-concreto/20 p-4">
+          <summary class="font-semibold text-esplanada cursor-pointer list-none flex justify-between items-center">
+            Tem restaurante perto do hotel para almoço e jantar?
+            <span class="text-ambar font-bold group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-grafite/80">
+            Sim, há uma churrascaria/restaurante bem ao lado do hotel, oferecendo praticidade para fazer suas refeições sem precisar se deslocar pela cidade.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FALE CONOSCO -->
+  <section id="contato" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="bg-esplanada text-letreiro rounded-3xl p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center shadow-xl">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-ambar font-semibold">Fale conosco</p>
+        <h2 class="mt-2 font-heading font-bold uppercase text-3xl md:text-4xl tracking-wide text-letreiro">
+          Reserve direto com a recepção
+        </h2>
+        <p class="mt-3 text-letreiro/80 text-sm leading-relaxed">
+          Sem intermediários e sem complicação. Mande suas datas no WhatsApp ou ligue direto para confirmar sua hospedagem.
+        </p>
+
+        <div class="mt-6 space-y-2.5 text-sm">
+          <p><strong>WhatsApp e telefone:</strong> <a href="https://wa.me/5567981223282" target="_blank" rel="noopener" data-track="whatsapp_contato" class="text-ambar hover:underline">(67) 98122-3282</a></p>
+                    <p><strong>E-mail:</strong> <a href="mailto:reservas.hotelesplanada@gmail.com" class="text-letreiro/90 hover:underline">reservas.hotelesplanada@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row md:flex-col gap-3">
+        <button onclick="abrirModal()" class="w-full bg-ambar hover:bg-ambar-hover text-white font-semibold py-3.5 px-6 rounded-xl text-center transition">
+          Ver disponibilidade no WhatsApp
+        </button>
+        <a href="tel:+5567981223282" data-track="telefone_cta_final" class="w-full bg-grafite/60 hover:bg-grafite text-letreiro border border-letreiro/15 font-semibold py-3.5 px-6 rounded-xl text-center transition">
+          Ligar na recepção agora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. RODAPÉ (Conformidade Google Ads) -->
+  <footer class="bg-grafite text-letreiro/75 border-t border-esplanada py-10 text-xs">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-6">
+      <div>
+        <p class="font-heading font-bold uppercase text-xl tracking-wider text-letreiro">Hotel Esplanada</p>
+        <p class="mt-1">Av. Pres. Dutra, 3567 · Cassilândia, MS · CEP 79540-000</p>
+        <p class="mt-2 text-letreiro/60">© <span id="ano">2026</span> Hotel Esplanada · (67) 98122-3282</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#hotel" class="hover:text-letreiro transition">O hotel</a>
+        <a href="#quartos" class="hover:text-letreiro transition">Quartos</a>
+        <a href="#faq" class="hover:text-letreiro transition">Perguntas</a>
+        <button onclick="document.getElementById('modalPrivacidade').classList.remove('hidden')" class="hover:text-letreiro underline transition">
+          Política de Privacidade
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA FIXA MOBILE -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t border-concreto/25 p-2.5 grid grid-cols-2 gap-2 shadow-lg">
+    <a href="tel:+5567981223282" data-track="telefone_barra_mobile" class="flex items-center justify-center bg-areia text-esplanada font-semibold text-sm py-2.5 rounded-lg">
+      Ligar
+    </a>
+    <button onclick="abrirModal()" class="flex items-center justify-center bg-ambar text-white font-semibold text-sm py-2.5 rounded-lg">
+      Ver disponibilidade
+    </button>
   </div>
-</div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos" hidden>
-  <button class="lightbox__close" aria-label="Fechar">×</button>
-  <button class="lightbox__nav lightbox__nav--prev" aria-label="Foto anterior">‹</button>
-  <figure>
-    <img src="" alt="">
-    <figcaption></figcaption>
-  </figure>
-  <button class="lightbox__nav lightbox__nav--next" aria-label="Próxima foto">›</button>
-</div>
+  <!-- MODAL DE RESERVA (QUALIFICAÇÃO PARA WHATSAPP) -->
+  <div id="modalReserva" class="hidden fixed inset-0 z-50 bg-grafite/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto border border-concreto/20">
+      <button onclick="fecharModal()" class="absolute top-4 right-4 text-concreto hover:text-grafite text-xl font-bold" aria-label="Fechar">×</button>
 
-<script src="js/main.js" defer></script>
+      <h3 class="font-heading font-bold uppercase text-2xl tracking-wide text-esplanada">Ver disponibilidade</h3>
+      <p class="mt-1 text-xs text-concreto">
+        Preencha abaixo e o WhatsApp da recepção já abre com sua mensagem pronta.
+      </p>
+
+      <form id="formReservaModal" class="mt-5 space-y-3.5 text-sm">
+        <div>
+          <label for="mNome" class="block text-xs font-semibold text-esplanada">Seu nome *</label>
+          <input type="text" id="mNome" required placeholder="Ex.: Carlos Silva" class="mt-1 w-full border border-concreto/40 rounded-lg px-3 py-2 text-grafite focus:outline-none focus:ring-2 focus:ring-esplanada" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="mCheckinBtn" class="block text-xs font-semibold text-esplanada">Check-in</label>
+            <button type="button" id="mCheckinBtn" class="date-trigger is-empty mt-1" data-dp="in" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="date-trigger__value">Adicionar data</span></button>
+          </div>
+          <div>
+            <label for="mCheckoutBtn" class="block text-xs font-semibold text-esplanada">Check-out</label>
+            <button type="button" id="mCheckoutBtn" class="date-trigger is-empty mt-1" data-dp="out" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="date-trigger__value">Adicionar data</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="mHospedes" class="block text-xs font-semibold text-esplanada">Hóspedes</label>
+            <select id="mHospedes" class="mt-1 w-full border border-concreto/40 rounded-lg px-3 py-2 text-grafite focus:outline-none focus:ring-2 focus:ring-esplanada">
+              <option value="1 pessoa">1 pessoa</option>
+              <option value="2 pessoas" selected>2 pessoas</option>
+              <option value="3 pessoas">3 pessoas</option>
+              <option value="4 pessoas">4 pessoas</option>
+              <option value="5 ou mais pessoas">5 ou mais</option>
+            </select>
+          </div>
+          <div>
+            <label for="mCamas" class="block text-xs font-semibold text-esplanada">Camas</label>
+            <select id="mCamas" class="mt-1 w-full border border-concreto/40 rounded-lg px-3 py-2 text-grafite focus:outline-none focus:ring-2 focus:ring-esplanada">
+              <option value="Tanto faz, me indique">Tanto faz, me indique</option>
+              <option value="Cama de casal">Cama de casal</option>
+              <option value="Casal e solteiro">Casal e solteiro</option>
+              <option value="Camas de solteiro">Camas de solteiro</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="mObs" class="block text-xs font-semibold text-esplanada">Observação (opcional)</label>
+          <input type="text" id="mObs" placeholder="Ex.: Chegada após as 20h, precisa de nota fiscal..." class="mt-1 w-full border border-concreto/40 rounded-lg px-3 py-2 text-grafite focus:outline-none focus:ring-2 focus:ring-esplanada" />
+        </div>
+
+        <button type="submit" class="w-full bg-ambar hover:bg-ambar-hover text-white font-semibold py-3 rounded-xl transition">
+          Abrir conversa no WhatsApp
+        </button>
+        <p class="text-[11px] text-center text-concreto">
+          Usamos esses dados apenas para responder ao seu pedido de reserva.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL POLÍTICA DE PRIVACIDADE -->
+  <div id="modalPrivacidade" class="hidden fixed inset-0 z-50 bg-grafite/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[80vh] overflow-y-auto text-sm text-grafite/80 space-y-3 border border-concreto/20">
+      <button onclick="document.getElementById('modalPrivacidade').classList.add('hidden')" class="absolute top-4 right-4 text-concreto hover:text-grafite text-xl font-bold">×</button>
+      <h3 class="font-heading font-bold uppercase text-2xl text-esplanada">Política de Privacidade</h3>
+      <p>O Hotel Esplanada utiliza os dados informados no formulário de disponibilidade exclusivamente para montar a mensagem de atendimento via WhatsApp e responder solicitações de reserva.</p>
+      <p>Este site pode utilizar ferramentas de medição de audiência e anúncios (como Google Tag Manager e Google Ads) para melhorar a experiência de navegação. Nenhum dado pessoal é comercializado com terceiros.</p>
+      <p>Para dúvidas ou solicitações referentes à LGPD, entre em contato pelo e-mail reservas.hotelesplanada@gmail.com.</p>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURAÇÃO RÁPIDA (EDITE AQUI)
+    // ==========================================
+    const CONFIG = {
+      whatsappNumero: '5567981223282',
+      nomeHotel: 'Hotel Esplanada'
+    };
+
+    window.dataLayer = window.dataLayer || [];
+
+    function rastrearEvento(nomeEvento, origem) {
+      window.dataLayer.push({
+        event: nomeEvento,
+        origem_clique: origem || 'site'
+      });
+    }
+
+    // Menu mobile
+    const btnMenu = document.getElementById('btnMenuMobile');
+    const menuMobile = document.getElementById('menuMobile');
+    btnMenu.addEventListener('click', () => menuMobile.classList.toggle('hidden'));
+    menuMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => menuMobile.classList.add('hidden'));
+    });
+
+    // Controle do Modal
+    const modal = document.getElementById('modalReserva');
+    function abrirModal(categoriaQuarto) {
+      if (categoriaQuarto) {
+        document.getElementById('mObs').value = `Interesse em: ${categoriaQuarto}`;
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function fecharModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) fecharModal();
+    });
+
+    // Formulário do Hero -> preenche e abre o Modal
+    document.getElementById('heroForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('mHospedes').value = document.getElementById('heroHospedes').value;
+      abrirModal();
+    });
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO) return 'A definir';
+      const [ano, mes, dia] = dataISO.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    // Envio do Modal -> Dispara GTM + Abre WhatsApp
+    document.getElementById('formReservaModal').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById('mNome').value.trim();
+      const checkin = formatarDataBR(document.getElementById('dpCheckin').value);
+      const checkout = formatarDataBR(document.getElementById('dpCheckout').value);
+      const hospedes = document.getElementById('mHospedes').value;
+      const camas = document.getElementById('mCamas').value;
+      const obs = document.getElementById('mObs').value.trim();
+
+      const linhas = [
+        `Olá! Vim pelo site do ${CONFIG.nomeHotel} e gostaria de verificar disponibilidade:`,
+        `• Nome: ${nome}`,
+        `• Check-in: ${checkin}`,
+        `• Check-out: ${checkout}`,
+        `• Hóspedes: ${hospedes}`,
+        `• Camas: ${camas}`
+      ];
+      if (obs) linhas.push(`• Observação: ${obs}`);
+
+      rastrearEvento('clique_widget_whatsapp', 'modal_reserva');
+
+      const url = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(linhas.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+      fecharModal();
+    });
+
+    // Rastreamento automático de cliques em telefone e WhatsApp direto
+    document.querySelectorAll('[data-track]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const tipo = el.getAttribute('data-track');
+        const evento = tipo.startsWith('telefone') ? 'clique_telefone' : 'clique_whatsapp_direto';
+        rastrearEvento(evento, tipo);
+      });
+    });
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+  <script src="js/datepicker.js" defer></script>
+  <script src="js/hero-video.js" defer></script>
 </body>
 </html>
