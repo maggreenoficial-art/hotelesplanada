@@ -79,7 +79,13 @@
   <section class="hero" id="inicio">
     <div class="hero__media" aria-hidden="true">
       <img src="img/fachada-por-do-sol.webp" alt="" fetchpriority="high">
+      <video class="hero__video" muted playsinline loop preload="none" disablepictureinpicture
+        data-src-desktop="video/hero-720.mp4" data-src-mobile="video/hero-480.mp4"></video>
     </div>
+    <button type="button" class="hero__toggle" aria-label="Pausar vídeo de fundo" hidden>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+    </button>
     <div class="hero__content">
       <p class="eyebrow reveal">Cassilândia · Mato Grosso do Sul</p>
       <h1 class="hero__title reveal">Hospitalidade que<br><em>faz você voltar</em></h1>
