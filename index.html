@@ -185,7 +185,7 @@
         data-src-desktop="video/hero-720.mp4" data-src-mobile="video/hero-480.mp4"></video>
     </div>
     <div class="absolute inset-0 bg-gradient-to-r from-grafite/90 via-esplanada/60 to-grafite/50"></div>
-    <button type="button" class="hero-toggle" aria-label="Pausar vídeo de fundo" hidden>
+    <button type="button" class="hero-toggle" aria-label="Pausar vídeo de fundo" data-label="vídeo de fundo" hidden>
       <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
       <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
     </button>
@@ -389,7 +389,15 @@
         </ul>
       </div>
       <div class="grid grid-cols-2 gap-3">
-        <img src="img/cafe-da-manha.webp" alt="Salão e buffet do café da manhã do Hotel Esplanada" class="col-span-2 w-full h-72 md:h-96 object-cover rounded-xl bg-white" loading="lazy" />
+        <figure class="col-span-2 relative w-full h-72 md:h-96 rounded-xl overflow-hidden bg-grafite shadow-lg m-0">
+          <img src="img/cafe-da-manha.webp" alt="Salão e buffet do café da manhã do Hotel Esplanada" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          <video class="hero-video" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"
+            data-src-desktop="video/cafe-720.mp4" data-src-mobile="video/cafe-480.mp4"></video>
+          <button type="button" class="hero-toggle" aria-label="Pausar vídeo do café da manhã" data-label="vídeo do café da manhã" hidden>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+        </figure>
       </div>
     </div>
   </section>

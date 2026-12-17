@@ -1,39 +1,51 @@
-/* Hotel Esplanada — vídeo de drone no fundo do hero */
+/* Hotel Esplanada — vídeos de fundo (drone no topo e café da manhã)
+   Cada <video class="hero-video"> toca só enquanto está visível na tela,
+   tem botão de pausa e fica só a foto para quem usa economia de dados
+   ou prefere movimento reduzido. */
 (() => {
-  const video = document.querySelector(".hero-video");
-  const toggle = document.querySelector(".hero-toggle");
-  if (!video || !toggle) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
   if (reduced || saveData) return; // fica só a foto
 
   const small = window.matchMedia("(max-width: 768px)").matches;
-  video.src = small ? video.dataset.srcMobile : video.dataset.srcDesktop;
-  video.preload = "auto";
-  let userPaused = false;
 
-  const setPausedUI = (paused) => {
-    toggle.classList.toggle("is-paused", paused);
-    toggle.setAttribute("aria-label", paused ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo");
-  };
-  const tryPlay = () => { const p = video.play(); if (p) p.catch(() => {}); };
+  document.querySelectorAll("video.hero-video").forEach((video) => {
+    const box = video.closest("figure, section");
+    const toggle = box && box.querySelector(".hero-toggle");
+    if (!toggle) return;
+    const label = toggle.dataset.label || "vídeo de fundo";
+    let userPaused = false;
+    let loaded = false;
 
-  video.addEventListener("playing", () => {
-    video.classList.add("is-playing");
-    toggle.hidden = false;
-    setPausedUI(false);
+    const setPausedUI = (paused) => {
+      toggle.classList.toggle("is-paused", paused);
+      toggle.setAttribute("aria-label", `${paused ? "Reproduzir" : "Pausar"} ${label}`);
+    };
+    const tryPlay = () => {
+      if (!loaded) {
+        video.src = small ? video.dataset.srcMobile : video.dataset.srcDesktop;
+        video.preload = "auto";
+        loaded = true;
+      }
+      const p = video.play();
+      if (p) p.catch(() => {});
+    };
+
+    video.addEventListener("playing", () => {
+      video.classList.add("is-playing");
+      toggle.hidden = false;
+      setPausedUI(false);
+    });
+    video.addEventListener("pause", () => setPausedUI(true));
+    toggle.addEventListener("click", () => {
+      if (video.paused) { userPaused = false; tryPlay(); }
+      else { userPaused = true; video.pause(); }
+    });
+
+    // só carrega e toca quando aparece na tela; pausa ao sair (economiza dados e bateria)
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { if (!userPaused) tryPlay(); }
+      else if (!video.paused) video.pause();
+    }, { threshold: 0.15, rootMargin: "100px 0px" }).observe(box);
   });
-  video.addEventListener("pause", () => setPausedUI(true));
-  toggle.addEventListener("click", () => {
-    if (video.paused) { userPaused = false; tryPlay(); }
-    else { userPaused = true; video.pause(); }
-  });
-
-  // pausa quando o topo sai da tela (economiza bateria)
-  new IntersectionObserver(([en]) => {
-    if (en.isIntersecting) { if (!userPaused) tryPlay(); }
-    else if (!video.paused) video.pause();
-  }, { threshold: 0.05 }).observe(video.closest("section"));
-
-  video.load();
 })();
